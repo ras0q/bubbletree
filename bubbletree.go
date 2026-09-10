@@ -4,8 +4,8 @@ import (
 	"iter"
 	"strings"
 
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 )
 
 // Bubbletea Messages
@@ -84,7 +84,7 @@ func (m Model[T]) Update(msg tea.Msg) (Model[T], tea.Cmd) {
 	case setFocusMsg[T]:
 		m.focusedID = msg.id
 
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "j":
 			var ok bool
@@ -125,7 +125,7 @@ func (m Model[T]) Update(msg tea.Msg) (Model[T], tea.Cmd) {
 	return m, tea.Batch(cmds...)
 }
 
-func (m Model[T]) View() string {
+func (m Model[T]) View() tea.View {
 	b := strings.Builder{}
 	for i, line := range m.renderedLines {
 		// TODO: handle scrolling
@@ -141,7 +141,7 @@ func (m Model[T]) View() string {
 		b.WriteString("\n")
 	}
 
-	return b.String()
+	return tea.NewView(b.String())
 }
 
 // MARK: Helper methods
